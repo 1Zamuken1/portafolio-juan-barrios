@@ -4,7 +4,7 @@
  * datos o en el codigo, vuelve a ejecutar el script o no se dibujara.
  * Lo vigila e2e/iconos.spec.ts.
  *
- * devicon: 37 clases, 36 glifos.
+ * devicon: 38 clases, 37 glifos.
  * font awesome: 11 iconos.
  * primeicons: 83 iconos.
  */
@@ -21,6 +21,7 @@
 .devicon-docker-plain:before{content:""}
 .devicon-electron-original:before{content:""}
 .devicon-git-plain:before{content:""}
+.devicon-githubactions-plain:before{content:""}
 .devicon-google-plain:before{content:""}
 .devicon-html5-plain:before{content:""}
 .devicon-java-plain:before{content:""}
@@ -60,6 +61,7 @@
 .devicon-docker-plain.colored{color:#019bc6}
 .devicon-electron-original.colored{color:#47848f}
 .devicon-git-plain.colored{color:#f34f29}
+.devicon-githubactions-plain.colored{color:#2088ff}
 .devicon-google-plain.colored{color:#587dbd}
 .devicon-html5-plain.colored{color:#e54d26}
 .devicon-java-plain.colored{color:#ea2d2e}

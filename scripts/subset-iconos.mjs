@@ -86,7 +86,12 @@ function textoParaPrimeIcons() {
 
 const texto = textoDelProyecto();
 
-const clasesDevicon = [...new Set([...texto.matchAll(/devicon-[a-z0-9-]+/g)].map((m) => m[0]))].sort();
+// La lista del diagrama entra tambien aqui: el redactor puede proponer
+// cualquiera de sus iconos devicon aunque ninguna ficha lo use, y el backend
+// comprueba que esten en la fuente (MaquetadorDeDiagramaTest). Solo se miraba
+// para PrimeIcons, y nadie lo noto mientras skills.json usaba los mismos.
+const textoDevicon = texto + '\n' + readFileSync(ICONOS_DIAGRAMA, 'utf-8');
+const clasesDevicon = [...new Set([...textoDevicon.matchAll(/devicon-[a-z0-9-]+/g)].map((m) => m[0]))].sort();
 const clasesFa = [...new Set([...texto.matchAll(/\bfa-([a-z0-9-]+)/g)].map((m) => m[1]))]
   // fa-solid y compania nombran la familia, no un icono.
   .filter((n) => !['solid', 'regular', 'brands', 'classic', 'fw', 'spin', 'pulse'].includes(n))
