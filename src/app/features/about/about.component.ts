@@ -39,7 +39,7 @@ export class AboutComponent extends DocumentoBase implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Sobre mí',
-      description: 'Juan Esteban Barrios, Software Developer orientado a Java y Spring Boot. Desarrollo de APIs REST, aplicaciones web con Angular y Django, y software en un entorno de ciberseguridad y MDR.',
+      description: 'Juan Esteban Barrios, desarrollador backend junior con Python, Django, TypeScript y NestJS. Etapa productiva en una empresa de ciberseguridad y disponible desde marzo de 2027.',
       path: '/about',
       type: 'profile'
     });

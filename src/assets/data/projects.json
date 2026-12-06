@@ -1,11 +1,11 @@
 [
   {
     "id": 1,
-    "name": "Gastu Django",
+    "name": "GastuApp",
     "slug": "gastu-django",
     "type": "Web Application",
-    "shortDescription": "GastuApp - Sistema de gestión financiera personal con IA.",
-    "fullDescription": "GastuApp es un sistema de gestión financiera con Inteligencia Artificial. Usa Django y Tailwind CSS con bases de datos PostgreSQL y SQLite. Gemini Flash y Groq analizan los gastos y generan recomendaciones financieras. Soporta OAuth, y exportación a Excel, PDF y CSV.",
+    "shortDescription": "Gestión financiera personal con IA. Proyecto de grado SENA, equipo de 4.",
+    "fullDescription": "GastuApp es un sistema de gestión financiera personal con IA, proyecto de grado del SENA hecho por un equipo de 4. Como Product Owner definí el stack y la arquitectura y cuidé que las 13 apps Django se sintieran como una sola aplicación. Incluye un agente financiero con Groq, notificaciones en tiempo real con WebSockets, login con Google y captura de movimientos desde correos bancarios. Corre sobre PostgreSQL en Docker y está desplegado en Oracle Cloud con nginx.",
     "imageUrl": "/assets/images/projects/gastu-django.png",
     "features": [
       "Autenticación mixta (Email/Contraseña y Google OAuth)",
@@ -15,24 +15,24 @@
       "Panel de administración estilizado con Tailwind CSS",
       "Arquitectura modular separada por responsabilidades de negocio"
     ],
-    "role": "Product Owner · Backend Developer",
+    "role": "Product Owner · Arquitectura y backend",
     "year": 2026,
     "status": "Producción",
     "teamSize": 4,
     "coreArchitecture": "Django Apps + Services Layer",
-    "databaseArchitecture": "SQLite / PostgreSQL",
-    "aiArchitecture": "Gemini Flash + Groq Fallback",
+    "databaseArchitecture": "PostgreSQL (Docker)",
+    "aiArchitecture": "Groq, con Gemini de respaldo",
     "links": {
       "github": "https://github.com/1Zamuken1/GastuDjango",
-      "live": "https://gastu.onrender.com/"
+      "live": "https://gastu.duckdns.org/"
     },
     "highlights": [
-      "Arquitectura modular basada en Django Apps",
-      "Sistema híbrido SQLite/PostgreSQL mediante variables de entorno",
-      "Integración de IA con Gemini Flash y fallback automático a Groq",
-      "Exportación profesional en CSV, Excel y PDF",
-      "Autenticación híbrida Email + Google OAuth",
-      "Proyecto desplegado para producción"
+      "Definí el stack y la arquitectura, y mantuve un diseño uniforme en las 13 apps Django",
+      "Agente financiero con IA (Groq) que analiza los movimientos del usuario",
+      "Notificaciones en tiempo real con WebSockets (Django Channels)",
+      "Login con Google y captura de movimientos desde correos bancarios",
+      "PostgreSQL en Docker, pruebas con pytest y exportación a PDF, Excel y CSV",
+      "Desplegado en Oracle Cloud con nginx; 441 commits y 62 pull requests"
     ],
     "keywords": [
       "finanzas",
@@ -56,6 +56,10 @@
         "icon": "devicon-postgresql-plain"
       },
       {
+        "name": "Docker",
+        "icon": "devicon-docker-plain"
+      },
+      {
         "name": "SQLite",
         "icon": "devicon-sqlite-plain"
       },
@@ -72,7 +76,7 @@
       "objective": "GastuApp nace de la necesidad de tener un control absoluto sobre las finanzas personales sin depender de herramientas genéricas. El objetivo fue crear un sistema automatizado que no solo registre ingresos y egresos, sino que actúe como un asesor financiero utilizando Inteligencia Artificial.",
       "architecture": "El proyecto implementa una arquitectura modular estricta basada en Django Apps, aislando responsabilidades mediante un patrón de Capa de Servicios (Services Layer). Esto evita sobrecargar los Modelos o Controladores (Views), facilitando el testing y la escalabilidad.",
       "mainFeatures": "Autenticación híbrida segura, gestión completa de finanzas, motor de IA para análisis de patrones de gasto, y un sistema robusto de exportación documental (PDF, Excel, CSV).",
-      "technologies": "Backend impulsado por Django 5.2 con un sistema de base de datos dual (SQLite para desarrollo rápido, PostgreSQL para despliegue). El motor de IA utiliza Gemini Flash con Llama 3 (Groq) como fallback de seguridad.",
+      "technologies": "Backend en Django 5.2 con PostgreSQL en Docker. Notificaciones en tiempo real con Django Channels (WebSockets), login con Google mediante django-allauth y un agente financiero que usa Groq, con Gemini de respaldo. Pruebas con pytest y despliegue en Oracle Cloud detrás de nginx.",
       "learnings": "El mayor aprendizaje fue orquestar múltiples APIs de LLMs, manejando latencias y caídas de servicio de forma transparente para el usuario, y la implementación de django-allauth para OAuth en un entorno híbrido."
     },
     "structuredStack": {
@@ -133,10 +137,10 @@
       ]
     },
     "rawMetrics": {
-      "Apps Django": 10,
-      "Módulos principales": 7,
+      "Apps Django": 13,
+      "Commits": 441,
+      "Pull requests": 62,
       "Motores de IA": 2,
-      "Bases de datos": 2,
       "Formatos de exportación": 3,
       "Métodos de autenticación": 2,
       "Equipo": 4,
@@ -400,6 +404,317 @@
       }
     ],
     "displayOrder": 1
+  },
+  {
+    "id": 5,
+    "name": "Lectio",
+    "slug": "lectio",
+    "type": "Backend + Web Application",
+    "shortDescription": "Biblioteca de EPUB que se leen y se escuchan, con API y worker en NestJS sobre colas Redis.",
+    "fullDescription": "Lectio convierte un EPUB en capítulos limpios y genera su audio con voz neuronal, sincronizado oración por oración, para alternar entre leer y escuchar desde la misma frase. El backend separa una API HTTP en NestJS, que solo atiende peticiones y encola trabajos, de un worker que procesa libros y genera audio desde colas en Redis. Lo construí para aprender backend en una app útil, con Claude Code como asistente.",
+    "imageUrl": "/assets/images/projects/lectio.png",
+    "role": "Desarrollador (proyecto personal)",
+    "year": 2026,
+    "status": "Active Development",
+    "teamSize": 1,
+    "coreArchitecture": "API + worker NestJS, monorepo",
+    "databaseArchitecture": "PostgreSQL 17 + Prisma",
+    "aiArchitecture": "Edge TTS (voz neuronal)",
+    "links": {
+      "github": "https://github.com/1Zamuken1/lectio"
+    },
+    "highlights": [
+      "API y worker en NestJS como procesos separados, comunicados por colas BullMQ en Redis",
+      "Pipeline de 11 etapas que convierte un EPUB en capítulos listos para leer y narrar",
+      "Audio sincronizado oración por oración, con 4 perfiles de voz",
+      "PostgreSQL 17 con Prisma: 7 modelos y migraciones versionadas",
+      "API documentada con OpenAPI y autenticación con JWT",
+      "Unos 350 tests, incluidos tests de integración contra Postgres y Redis reales"
+    ],
+    "keywords": [
+      "NestJS",
+      "TypeScript",
+      "Redis",
+      "BullMQ",
+      "PostgreSQL",
+      "Prisma",
+      "colas",
+      "EPUB",
+      "TTS"
+    ],
+    "techStack": [
+      {
+        "name": "NestJS",
+        "icon": "devicon-nestjs-original"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "devicon-typescript-plain"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "devicon-postgresql-plain"
+      },
+      {
+        "name": "Redis",
+        "icon": "devicon-redis-plain"
+      },
+      {
+        "name": "Prisma",
+        "icon": "devicon-prisma-original"
+      },
+      {
+        "name": "Docker",
+        "icon": "devicon-docker-plain"
+      },
+      {
+        "name": "React",
+        "icon": "devicon-react-original"
+      }
+    ],
+    "readmeMarkdown": {
+      "objective": "Lectio es una biblioteca personal de EPUB que entiende la estructura del libro y permite pasar de leerlo a escucharlo con voz neuronal desde la misma oración. Nació para aprender temas de backend (colas, procesos en segundo plano, autenticación, migraciones) construyendo una app que uso de verdad.",
+      "architecture": "Monorepo con pnpm y Turborepo. La API (NestJS) solo atiende peticiones HTTP y encola trabajos; el worker (NestJS, sin HTTP) procesa los libros y genera el audio desde colas en Redis. El dominio, los casos de uso y los adaptadores (Prisma, colas, almacenamiento) viven en un paquete compartido, separados por módulo: libros, capítulos, audio, progreso de lectura y autenticación.",
+      "mainFeatures": "Procesamiento de EPUB en 11 etapas (contenedor y DRM, índice, segmentación, clasificación, limpieza, oraciones, normalización y alineación), generación de audio por capítulo con 4 perfiles de voz, cuota mensual de generación, reprocesamiento de libros cuando cambian las reglas del pipeline y lector web con reproductor sincronizado.",
+      "technologies": "TypeScript en todo el proyecto. NestJS para la API y el worker, BullMQ e ioredis para las colas, PostgreSQL 17 con Prisma, Docker Compose para el entorno, OpenAPI para documentar la API y React con Vite para el cliente web. Pruebas con tests unitarios, golden files sobre un corpus de libros y tests de integración contra Postgres y Redis reales.",
+      "learnings": "Separar la API del trabajo pesado: el procesamiento y el audio tardan, así que van a un worker por cola y la API responde al instante. También aprendí a diseñar un pipeline de lógica pura, sin red ni disco, que se prueba con golden files y muestra cualquier cambio de reglas como un diff legible."
+    },
+    "structuredStack": {
+      "backend": [
+        "NestJS",
+        "TypeScript",
+        "Node.js",
+        "BullMQ"
+      ],
+      "database": [
+        "PostgreSQL 17",
+        "Prisma",
+        "Redis 7"
+      ],
+      "authentication": [
+        "JWT"
+      ],
+      "frontend": [
+        "React",
+        "Vite",
+        "TanStack Query"
+      ],
+      "quality": [
+        "Tests unitarios",
+        "Golden files",
+        "Tests de integración",
+        "OpenAPI"
+      ]
+    },
+    "structuredFeatures": {
+      "Arquitectura": [
+        "API y worker separados",
+        "Colas en Redis",
+        "Monorepo pnpm + Turborepo",
+        "Módulos por dominio"
+      ],
+      "Datos": [
+        "PostgreSQL 17",
+        "Prisma",
+        "Migraciones",
+        "Reprocesamiento versionado"
+      ],
+      "Automatización": [
+        "Pipeline EPUB de 11 etapas",
+        "Generación de audio en segundo plano",
+        "Cuota mensual"
+      ],
+      "Seguridad": [
+        "JWT",
+        "Libros públicos sin cuenta"
+      ],
+      "Interfaz": [
+        "Lector web",
+        "Reproductor sincronizado por oración",
+        "4 perfiles de voz"
+      ]
+    },
+    "rawMetrics": {
+      "Etapas del pipeline": 11,
+      "Modelos Prisma": 7,
+      "Endpoints": 24,
+      "Tests": "~350",
+      "Perfiles de voz": 4,
+      "Estado": "En desarrollo"
+    },
+    "architectureLayout": {
+      "orientation": "freeform",
+      "canvas": {
+        "width": 1800,
+        "height": 600,
+        "gridSize": 40,
+        "showGrid": true
+      }
+    },
+    "architectureNodes": [
+      {
+        "id": "web",
+        "label": "Cliente web",
+        "description": "Lector y reproductor (React).",
+        "icon": "devicon-react-original",
+        "group": "client",
+        "type": "primary",
+        "x": 80,
+        "y": 80,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "api",
+        "label": "API NestJS",
+        "description": "HTTP, JWT y OpenAPI.",
+        "icon": "devicon-nestjs-original",
+        "group": "application",
+        "type": "primary",
+        "x": 460,
+        "y": 80,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "redis",
+        "label": "Colas Redis",
+        "description": "BullMQ: trabajos pendientes.",
+        "icon": "devicon-redis-plain",
+        "group": "persistence",
+        "type": "primary",
+        "x": 840,
+        "y": 80,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "worker",
+        "label": "Worker NestJS",
+        "description": "Procesa libros y audio.",
+        "icon": "pi pi-cog",
+        "group": "application",
+        "type": "primary",
+        "x": 1220,
+        "y": 80,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "pipeline",
+        "label": "Pipeline EPUB",
+        "description": "11 etapas, lógica pura.",
+        "icon": "pi pi-book",
+        "group": "application",
+        "type": "secondary",
+        "x": 1220,
+        "y": 280,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "tts",
+        "label": "Edge TTS",
+        "description": "Voz neuronal por capítulo.",
+        "icon": "pi pi-volume-up",
+        "group": "external",
+        "type": "secondary",
+        "x": 1520,
+        "y": 280,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "db",
+        "label": "PostgreSQL 17",
+        "description": "Prisma, 7 modelos.",
+        "icon": "devicon-postgresql-plain",
+        "group": "persistence",
+        "type": "primary",
+        "x": 460,
+        "y": 280,
+        "width": 250,
+        "height": 96
+      },
+      {
+        "id": "storage",
+        "label": "Almacenamiento",
+        "description": "EPUB, capítulos y MP3.",
+        "icon": "pi pi-folder",
+        "group": "persistence",
+        "type": "secondary",
+        "x": 840,
+        "y": 280,
+        "width": 250,
+        "height": 96
+      }
+    ],
+    "architectureEdges": [
+      {
+        "from": "web",
+        "to": "api",
+        "fromPort": "right",
+        "toPort": "left",
+        "routeType": "orthogonal"
+      },
+      {
+        "from": "api",
+        "to": "redis",
+        "fromPort": "right",
+        "toPort": "left",
+        "routeType": "orthogonal"
+      },
+      {
+        "from": "redis",
+        "to": "worker",
+        "fromPort": "right",
+        "toPort": "left",
+        "routeType": "orthogonal"
+      },
+      {
+        "from": "worker",
+        "to": "pipeline",
+        "fromPort": "bottom",
+        "toPort": "top",
+        "routeType": "orthogonal"
+      },
+      {
+        "from": "pipeline",
+        "to": "tts",
+        "fromPort": "right",
+        "toPort": "left",
+        "routeType": "orthogonal"
+      },
+      {
+        "from": "api",
+        "to": "db",
+        "fromPort": "bottom",
+        "toPort": "top",
+        "routeType": "orthogonal"
+      },
+      {
+        "from": "pipeline",
+        "to": "storage",
+        "fromPort": "left",
+        "toPort": "right",
+        "routeType": "orthogonal"
+      }
+    ],
+    "challenges": [
+      {
+        "title": "Que la API no espere al trabajo pesado",
+        "description": "Procesar un libro y generar su audio tarda minutos. La API encola el trabajo en Redis y responde al instante; un worker aparte lo consume, así un pico de trabajos no tumba las peticiones."
+      },
+      {
+        "title": "Cambiar reglas sin romper libros ya procesados",
+        "description": "Cada libro guarda la versión del pipeline con que se procesó. Al cambiar las reglas, un comando encola solo los libros desactualizados, conserva el progreso del lector y marca como obsoleto el audio cuya narración cambió."
+      },
+      {
+        "title": "Probar un pipeline de texto",
+        "description": "El pipeline es lógica pura, sin red ni disco. Se prueba con golden files sobre un corpus de libros reales, así un cambio en las reglas aparece como un diff legible en vez de un fallo opaco."
+      }
+    ],
+    "displayOrder": 2
   },
   {
     "id": 2,
@@ -714,7 +1029,7 @@
         "description": "Implementar un sistema de caché JSON con invalidación por clave, evitando redundancia de llamadas a la API de IA y permitiendo reanudar sesiones interrumpidas."
       }
     ],
-    "displayOrder": 2
+    "displayOrder": 3
   },
   {
     "id": 3,
@@ -1026,7 +1341,7 @@
         "description": "Estructurar la salida JSON/Markdown para que un modelo de lenguaje lo consuma sin pre-procesamiento, eliminando ruido y normalizando vocabulario de auditoría."
       }
     ],
-    "displayOrder": 3
+    "displayOrder": 4
   },
   {
     "id": 4,
@@ -1286,6 +1601,6 @@
         "description": "Diseñar endpoints que entreguen exactamente los datos que el dashboard de Angular necesita (proyecciones e índices), evitando over-fetching y manteniendo tiempos de respuesta bajos."
       }
     ],
-    "displayOrder": 4
+    "displayOrder": 5
   }
 ]

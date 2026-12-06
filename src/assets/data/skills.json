@@ -4,22 +4,6 @@
     "color": "#6DB33F",
     "skills": [
       {
-        "id": "109",
-        "name": "Java",
-        "icon": "devicon-java-plain",
-        "brandColor": "#F89820",
-        "brandColorLight": "#FFB74D",
-        "description": "POO, colecciones, streams, manejo de excepciones"
-      },
-      {
-        "id": "110",
-        "name": "Spring Boot",
-        "icon": "devicon-spring-plain",
-        "brandColor": "#6DB33F",
-        "brandColorLight": "#8BC34A",
-        "description": "APIs REST, Spring Security, Spring Data JPA"
-      },
-      {
         "id": "111",
         "name": "Python",
         "icon": "devicon-python-plain",
@@ -36,6 +20,46 @@
         "description": "Apps modulares, ORM y capa de servicios"
       },
       {
+        "id": "115",
+        "name": "TypeScript",
+        "icon": "devicon-typescript-plain",
+        "brandColor": "#3178C6",
+        "brandColorLight": "#5BA3E6",
+        "description": "Tipado estático, genéricos, utility types"
+      },
+      {
+        "id": "141",
+        "name": "NestJS",
+        "icon": "devicon-nestjs-original",
+        "brandColor": "#E0234E",
+        "brandColorLight": "#F25C7A",
+        "description": "API y worker con módulos, inyección de dependencias y colas"
+      },
+      {
+        "id": "142",
+        "name": "Node.js",
+        "icon": "devicon-nodejs-plain",
+        "brandColor": "#339933",
+        "brandColorLight": "#5CC25C",
+        "description": "Runtime de la API, el worker y las automatizaciones"
+      },
+      {
+        "id": "109",
+        "name": "Java",
+        "icon": "devicon-java-plain",
+        "brandColor": "#F89820",
+        "brandColorLight": "#FFB74D",
+        "description": "POO, colecciones, streams, manejo de excepciones"
+      },
+      {
+        "id": "110",
+        "name": "Spring Boot",
+        "icon": "devicon-spring-plain",
+        "brandColor": "#6DB33F",
+        "brandColorLight": "#8BC34A",
+        "description": "APIs REST, Spring Security, Spring Data JPA"
+      },
+      {
         "id": "113",
         "name": "REST APIs",
         "icon": "devicon-json-plain",
@@ -50,6 +74,22 @@
     "color": "#DD0031",
     "skills": [
       {
+        "id": "143",
+        "name": "React",
+        "icon": "devicon-react-original",
+        "brandColor": "#61DAFB",
+        "brandColorLight": "#8BE6FC",
+        "description": "Componentes, hooks y TanStack Query"
+      },
+      {
+        "id": "144",
+        "name": "Next.js",
+        "icon": "devicon-nextjs-plain",
+        "brandColor": "#A0A0A0",
+        "brandColorLight": "#D0D0D0",
+        "description": "Pantallas de un portal de clientes en la etapa productiva"
+      },
+      {
         "id": "114",
         "name": "Angular",
         "icon": "devicon-angularjs-plain",
@@ -58,12 +98,12 @@
         "description": "Angular 22, Standalone, Signals, Zoneless"
       },
       {
-        "id": "115",
-        "name": "TypeScript",
-        "icon": "devicon-typescript-plain",
-        "brandColor": "#3178C6",
-        "brandColorLight": "#5BA3E6",
-        "description": "Tipado estático, genéricos, utility types"
+        "id": "145",
+        "name": "Tailwind CSS",
+        "icon": "devicon-tailwindcss-original",
+        "brandColor": "#38BDF8",
+        "brandColorLight": "#7DD3FC",
+        "description": "Estilos en GastuApp y en el portal de clientes"
       },
       {
         "id": "116",
@@ -80,14 +120,6 @@
         "brandColor": "#1572B6",
         "brandColorLight": "#42A5F5",
         "description": "Flexbox, grid, variables nativas y diseño responsivo"
-      },
-      {
-        "id": "118",
-        "name": "PrimeNG",
-        "icon": "devicon-primeng-plain",
-        "brandColor": "#DD0031",
-        "brandColorLight": "#FF4081",
-        "description": "UI components con PrimeNG 21"
       }
     ]
   },
@@ -102,6 +134,22 @@
         "brandColor": "#336791",
         "brandColorLight": "#5B8FC9",
         "description": "Modelado relacional, consultas y columnas JSON"
+      },
+      {
+        "id": "146",
+        "name": "Redis",
+        "icon": "devicon-redis-plain",
+        "brandColor": "#DC382D",
+        "brandColorLight": "#F06A62",
+        "description": "Colas de trabajos con BullMQ"
+      },
+      {
+        "id": "147",
+        "name": "Prisma",
+        "icon": "devicon-prisma-original",
+        "brandColor": "#5A67D8",
+        "brandColorLight": "#8B95F0",
+        "description": "ORM, esquema y migraciones versionadas"
       },
       {
         "id": "120",
@@ -142,12 +190,20 @@
         "description": "Ramas, pull requests y commits atómicos"
       },
       {
-        "id": "124",
-        "name": "CI/CD",
-        "icon": "devicon-githubactions-plain",
-        "brandColor": "#2088FF",
-        "brandColorLight": "#64B5F6",
-        "description": "GitHub Actions: tests y build en cada push"
+        "id": "148",
+        "name": "pytest",
+        "icon": "devicon-pytest-plain",
+        "brandColor": "#0A9EDC",
+        "brandColorLight": "#4DBFEF",
+        "description": "Pruebas automatizadas en Django"
+      },
+      {
+        "id": "149",
+        "name": "Playwright",
+        "icon": "devicon-playwright-plain",
+        "brandColor": "#2EAD33",
+        "brandColorLight": "#5CCB61",
+        "description": "Pruebas end-to-end y automatización de navegador"
       },
       {
         "id": "125",
@@ -156,14 +212,6 @@
         "brandColor": "#000000",
         "brandColorLight": "#888888",
         "description": "Despliegue del frontend con prerender"
-      },
-      {
-        "id": "126",
-        "name": "Render",
-        "icon": "devicon-docker-plain",
-        "brandColor": "#46E3B7",
-        "brandColorLight": "#7FF0D0",
-        "description": "Despliegue del backend en contenedor"
       }
     ]
   },
