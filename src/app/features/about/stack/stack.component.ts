@@ -45,7 +45,7 @@ export class StackComponent extends DocumentoBase implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Stack tecnologico',
-      description: 'Tecnologias y herramientas de Juan Esteban Barrios: Java, Spring Boot, Python, Django, Angular, PostgreSQL, Docker y arquitectura hexagonal.',
+      description: 'Tecnologias y herramientas de Juan Esteban Barrios: Python, Django, TypeScript, NestJS, PostgreSQL, Redis, Docker, Java y Spring Boot.',
       path: '/about/stack',
       type: 'profile'
     });

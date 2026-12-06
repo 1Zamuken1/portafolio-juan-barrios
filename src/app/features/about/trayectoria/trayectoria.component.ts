@@ -33,7 +33,7 @@ export class TrayectoriaComponent extends DocumentoBase implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Trayectoria',
-      description: 'Experiencia y formacion de Juan Esteban Barrios: Software Developer en SEK, desarrollo independiente y Tecnologo en Analisis y Desarrollo de Software del SENA.',
+      description: 'Experiencia y formacion de Juan Esteban Barrios: aprendiz de desarrollo de software en Security Ecosystem Knowledge, proyectos propios y Tecnologo en Analisis y Desarrollo de Software del SENA.',
       path: '/about/trayectoria',
       type: 'profile'
     });

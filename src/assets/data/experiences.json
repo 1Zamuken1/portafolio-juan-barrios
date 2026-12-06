@@ -1,25 +1,26 @@
 [
   {
     "id": 7,
-    "company": "SEK",
-    "role": "Software Developer",
-    "period": "2026 — Presente",
-    "description": "Etapa productiva en un entorno especializado en ciberseguridad y MDR.",
+    "company": "Security Ecosystem Knowledge",
+    "role": "Aprendiz de Desarrollo de Software",
+    "period": "Sep 2026 — Presente",
+    "description": "Etapa productiva, en modalidad híbrida, en una empresa de ciberseguridad (MDR) en Bogotá.",
     "achievements": [
-      "Análisis de plataformas y soluciones orientadas a monitoreo y detección.",
-      "Revisión y análisis de aplicaciones y contenedores Docker.",
-      "Identificación de oportunidades de mejora en soluciones existentes.",
-      "Desarrollo e integración de componentes frontend y backend según las necesidades del equipo.",
-      "Uso de herramientas de IA para apoyar procesos de análisis y desarrollo."
+      "Desarrollé en Python un dashboard ejecutivo que reemplazó un reporte de Power BI: integra 15 fuentes (Excel y MS Project), se actualiza cada 5 minutos y funciona sin servidor ni licencias.",
+      "Hice 20 publicaciones a producción en 6 semanas, cada una con respaldo y plan de reversión.",
+      "Puse en marcha una plataforma de informes de seguridad en Django, PostgreSQL, Dagster y Docker (1121 pruebas automáticas aprobadas) y prototipé un editor visual de informes con vista previa en PDF.",
+      "Construí 3 pantallas de un portal de clientes en Next.js, React y TypeScript para analizar casos de seguridad procesados con IA, y corregí 21 hallazgos de revisión de código.",
+      "Importé el inventario técnico de 101 de 128 clientes de 6 países en 4 días hábiles, con verificación previa contra duplicados."
     ],
     "icon": "briefcase",
     "technologies": [
-      "Ciberseguridad",
-      "MDR",
+      "Python",
+      "Django",
+      "PostgreSQL",
       "Docker",
-      "Frontend",
-      "Backend",
-      "IA"
+      "Dagster",
+      "Next.js",
+      "TypeScript"
     ],
     "displayOrder": 1
   },
@@ -30,30 +31,50 @@
     "period": "2024 — 2026",
     "description": "Desarrollo de aplicaciones y proyectos personales orientados a backend, frontend, automatización e integración de servicios.",
     "achievements": [
-      "Desarrollo de APIs REST con Java y Spring Boot.",
-      "Desarrollo de aplicaciones web con Angular, Python y Django.",
-      "Diseño de soluciones utilizando arquitectura hexagonal y separación de responsabilidades.",
-      "Integración de servicios de inteligencia artificial y automatización.",
-      "Despliegue de aplicaciones y servicios utilizando diferentes plataformas."
+      "Lectio: API y worker en NestJS comunicados por colas en Redis, sobre PostgreSQL con Prisma.",
+      "GastuApp: proyecto de grado del SENA en Django; lideré la arquitectura en un equipo de 4.",
+      "SGVA Assistant: automatización con Playwright e IA empaquetada como app de escritorio.",
+      "APIs REST con Java y Spring Boot siguiendo arquitectura hexagonal."
     ],
     "icon": "code",
     "technologies": [
-      "Java",
-      "Spring Boot",
       "Python",
       "Django",
-      "Angular",
+      "TypeScript",
+      "NestJS",
+      "Redis",
       "PostgreSQL",
+      "Java",
+      "Spring Boot",
       "Docker"
     ],
     "displayOrder": 2
   },
   {
+    "id": 10,
+    "company": "Fundación Universitaria Konrad Lorenz",
+    "role": "Asistente Webmaster",
+    "period": "Oct 2022 — Abr 2023",
+    "description": "Mantenimiento del portal institucional.",
+    "achievements": [
+      "Mantuve el portal institucional en producción (WordPress) y su código legacy en PHP.",
+      "Mejoré el SEO técnico, la accesibilidad y la estructura HTML semántica del sitio."
+    ],
+    "icon": "briefcase",
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "HTML",
+      "SEO"
+    ],
+    "displayOrder": 3
+  },
+  {
     "id": 9,
     "company": "SENA",
     "role": "Tecnólogo en Análisis y Desarrollo de Software",
-    "period": "2024 — 2026",
-    "description": "Formación tecnológica enfocada en análisis, diseño, desarrollo y mantenimiento de software.",
+    "period": "2025 — 2027",
+    "description": "Formación tecnológica en análisis, diseño, desarrollo y mantenimiento de software. Grado previsto entre marzo y abril de 2027.",
     "achievements": [
       "Desarrollo de aplicaciones web.",
       "Bases de datos relacionales.",
@@ -67,6 +88,19 @@
       "SENA",
       "ADSO"
     ],
-    "displayOrder": 3
+    "displayOrder": 4
+  },
+  {
+    "id": 11,
+    "company": "SENA",
+    "role": "Técnico en Programación de Software",
+    "period": "2022 — 2023",
+    "description": "Formación técnica en lógica de programación, bases de datos y desarrollo web.",
+    "achievements": [],
+    "icon": "graduation-cap",
+    "technologies": [
+      "SENA"
+    ],
+    "displayOrder": 5
   }
 ]

@@ -38,6 +38,9 @@
 /* ---- Content ---- */
 .readme-content {
   flex: 1;
+  /* Sin esto, la rejilla de proyectos ensancha la columna en el celular y el
+     texto se sale por la derecha. */
+  min-width: 0;
   padding: 0 1.5rem 2rem 0;
   max-width: 800px;
 }
@@ -363,4 +366,88 @@
   .md-link:active {
     transform: none;
   }
+}
+
+/* Titular bajo el nombre: lo primero que lee quien llega. */
+.md-titular {
+  color: var(--editor-text-muted);
+}
+
+/* Marcas de las insignias nuevas. */
+.badge-django     { --marca: #44b78b; }
+.badge-typescript { --marca: #3178c6; }
+.badge-nestjs     { --marca: #e0234e; }
+.badge-postgres   { --marca: #336791; }
+
+/* Proyectos destacados como tarjetas: nombre, una linea y su stack, para
+   entender cada uno sin abrir la carpeta. */
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--pv-superficie), var(--card-bg);
+  border: 1px solid var(--pv-vidrio-borde, var(--card-border));
+  border-radius: 0.75rem;
+  box-shadow: var(--pv-brillo), var(--pv-elev-1);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s var(--pv-curva), transform 0.2s var(--pv-curva),
+    box-shadow 0.2s var(--pv-curva);
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: color-mix(in srgb, var(--syntax-accent) 60%, transparent);
+  box-shadow: var(--pv-brillo), var(--pv-elev-2);
+  transform: translateY(-2px);
+}
+
+.project-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--syntax-accent);
+}
+
+.project-card-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--editor-text-muted);
+}
+
+.project-card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+}
+
+.project-card-stack .stack-chip {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.md-more {
+  font-size: 0.82rem;
+  color: var(--syntax-accent);
+  text-decoration: none;
+}
+
+.md-more:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card { transition: none; }
+  .project-card:hover { transform: none; }
 }

@@ -30,7 +30,7 @@ Cada cambio va en una rama corta desde `master` (`feat/…`, `chore/…`, `conte
 
 ### Contenido
 
-Los datos viven en `src/assets/data/*.json`: 4 proyectos, 3 entradas de trayectoria, 22 skills en 5 categorías, más `perfil.json` con la cabecera (nombre, titular, especialidad, formación, ubicación, estado laboral y contacto). **Esa es la única copia completa del contenido** — la base de datos es un espejo, no la fuente de verdad. Si la base desaparece, se repuebla con `pnpm run mirror:push`; si el JSON se pierde, no hay de dónde recuperarlo salvo del historial de git.
+Los datos viven en `src/assets/data/*.json`: 5 proyectos, 5 entradas de trayectoria, 28 skills en 5 categorías, más `perfil.json` con la cabecera (nombre, titular, especialidad, formación, ubicación, estado laboral y contacto). **Esa es la única copia completa del contenido** — la base de datos es un espejo, no la fuente de verdad. Si la base desaparece, se repuebla con `pnpm run mirror:push`; si el JSON se pierde, no hay de dónde recuperarlo salvo del historial de git.
 
 `perfil.json` no pasa por el backend, a diferencia del resto: son unas pocas cadenas que cambian una vez al año, y montarles modelo, tabla y formulario costaría más que editarlas ahí. `e2e/perfil.spec.ts` comprueba que ninguna de ellas esté además copiada a mano en una plantilla, que es lo que hacía que cambiar el JSON dejara la interfaz diciendo dos cosas distintas.
 

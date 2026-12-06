@@ -1,11 +1,11 @@
 {
   "nombre": "Juan Barrios",
-  "titular": "Software Developer",
-  "especialidad": "Java & Spring Boot",
+  "titular": "Desarrollador Backend Junior",
+  "especialidad": "Python · TypeScript · Java",
   "formacion": "Tecnólogo en Análisis y Desarrollo de Software — SENA",
   "ubicacion": "Bogotá, Colombia",
 
-  "estado": "En etapa productiva",
+  "estado": "Disponible desde marzo 2027",
   "estadoVisible": true,
 
   "correo": "juanbarrios072@gmail.com",

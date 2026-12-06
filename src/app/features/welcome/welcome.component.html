@@ -16,12 +16,21 @@
     </div>
     <div class="md-line md-blank"></div>
 
+    <!-- Titular: sale de perfil.json, igual que el estado. -->
+    @if (perfil(); as p) {
+      <div class="md-line">
+        <span class="md-text md-titular"><span class="md-bold">{{ p.titular }}</span> · {{ p.especialidad }} · {{ p.ubicacion }}</span>
+      </div>
+      <div class="md-line md-blank"></div>
+    }
+
     <!-- Badges row -->
     <div class="md-line badges-row">
-      <span class="badge badge-java"><i class="devicon-java-plain" aria-hidden="true"></i> Java</span>
-      <span class="badge badge-spring"><i class="devicon-spring-plain" aria-hidden="true"></i> Spring Boot</span>
       <span class="badge badge-python"><i class="devicon-python-plain" aria-hidden="true"></i> Python</span>
-      <span class="badge badge-angular"><i class="devicon-angularjs-plain" aria-hidden="true"></i> Angular</span>
+      <span class="badge badge-django"><i class="devicon-django-plain" aria-hidden="true"></i> Django</span>
+      <span class="badge badge-typescript"><i class="devicon-typescript-plain" aria-hidden="true"></i> TypeScript</span>
+      <span class="badge badge-nestjs"><i class="devicon-nestjs-original" aria-hidden="true"></i> NestJS</span>
+      <span class="badge badge-postgres"><i class="devicon-postgresql-plain" aria-hidden="true"></i> PostgreSQL</span>
       <span class="badge badge-docker"><i class="devicon-docker-plain" aria-hidden="true"></i> Docker</span>
       @if (perfil()?.estadoVisible) {
         <span class="badge badge-available"><i class="pi pi-circle-fill" aria-hidden="true"></i> {{ perfil()!.estado }}</span>
@@ -35,134 +44,110 @@
     </div>
     <div class="md-line md-blank"></div>
     <div class="md-line">
-      <span class="md-text">Construyo <span class="md-bold">backends robustos</span> y APIs limpias.</span>
+      <span class="md-text">Desarrollador <span class="md-bold">backend junior</span> con Python, Django y TypeScript.</span>
     </div>
     <div class="md-line">
-      <span class="md-text">Creo profundamente en la calidad de código, las pruebas automatizadas</span>
+      <span class="md-text">En mi etapa productiva en una empresa de ciberseguridad construyo dashboards,</span>
     </div>
     <div class="md-line">
-      <span class="md-text">y las arquitecturas escalables (Hexagonal, Clean Architecture).</span>
+      <span class="md-text">plataformas de informes y portales con datos reales de clientes,</span>
     </div>
     <div class="md-line">
-      <span class="md-text">Mi objetivo es crear software que no solo funcione, sino que sea fácil de mantener.</span>
+      <span class="md-text">con pruebas automatizadas y despliegues con plan de reversión.</span>
     </div>
+    <div class="md-line">
+      <span class="md-text">Busco mi primer empleo como backend: Bogotá (híbrido o presencial) o remoto.</span>
+    </div>
+    <div class="md-line md-blank"></div>
+
+    <!-- H2 Proyectos. Va antes del stack: es lo que un reclutador viene a ver,
+         y en el celular el stack lo empujaba varias pantallas hacia abajo. -->
+    <div class="md-line">
+      <h2 class="md-h2">Proyectos destacados</h2>
+    </div>
+    <div class="md-line md-blank"></div>
+    <div class="project-cards">
+      @for (p of destacados(); track p.id) {
+        <a [routerLink]="['/projects', p.id]" class="project-card">
+          <span class="project-card-title"><i [class]="p.icono" aria-hidden="true"></i> {{ p.name }}</span>
+          <span class="project-card-desc">{{ p.descripcion }}</span>
+          <span class="project-card-stack">
+            @for (t of p.stack; track t) {
+              <span class="stack-chip">{{ t }}</span>
+            }
+          </span>
+        </a>
+      }
+    </div>
+    @if (otros() > 0) {
+      <div class="md-line">
+        <a routerLink="/projects" class="md-text md-more">+ {{ otros() }} proyectos más en el explorador →</a>
+      </div>
+    }
     <div class="md-line md-blank"></div>
 
     <!-- H2 Stack -->
     <div class="md-line">
-      <h2 class="md-h2">Tech Stack</h2>
+      <h2 class="md-h2">Stack</h2>
     </div>
     <div class="md-line md-blank"></div>
 
-    <!-- Styled Tech Stack Grid -->
     <div class="tech-stack-grid">
 
-      <!-- Backend -->
       <div class="stack-category">
         <div class="stack-category-header">
           <i class="pi pi-server"></i>
           <span>Backend</span>
         </div>
         <div class="stack-items">
-          <div class="stack-chip">
-            <i class="devicon-java-plain colored"></i>
-            <span>Java</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-spring-original colored"></i>
-            <span>Spring Boot</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-python-plain colored"></i>
-            <span>Python</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-django-plain"></i>
-            <span>Django</span>
-          </div>
+          <div class="stack-chip"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+          <div class="stack-chip"><i class="devicon-django-plain"></i><span>Django</span></div>
+          <div class="stack-chip"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+          <div class="stack-chip"><i class="devicon-nestjs-original colored"></i><span>NestJS</span></div>
+          <div class="stack-chip"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+          <div class="stack-chip"><i class="devicon-spring-original colored"></i><span>Spring Boot</span></div>
         </div>
       </div>
 
-      <!-- Frontend -->
+      <div class="stack-category">
+        <div class="stack-category-header">
+          <i class="pi pi-database"></i>
+          <span>Datos</span>
+        </div>
+        <div class="stack-items">
+          <div class="stack-chip"><i class="devicon-postgresql-plain colored"></i><span>PostgreSQL</span></div>
+          <div class="stack-chip"><i class="devicon-redis-plain colored"></i><span>Redis</span></div>
+          <div class="stack-chip"><i class="devicon-prisma-original"></i><span>Prisma</span></div>
+          <div class="stack-chip"><i class="devicon-pandas-plain"></i><span>pandas</span></div>
+        </div>
+      </div>
+
+      <div class="stack-category">
+        <div class="stack-category-header">
+          <i class="pi pi-cloud"></i>
+          <span>Herramientas</span>
+        </div>
+        <div class="stack-items">
+          <div class="stack-chip"><i class="devicon-docker-plain colored"></i><span>Docker</span></div>
+          <div class="stack-chip"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+          <div class="stack-chip"><i class="devicon-pytest-plain colored"></i><span>pytest</span></div>
+          <div class="stack-chip"><i class="devicon-playwright-plain colored"></i><span>Playwright</span></div>
+        </div>
+      </div>
+
       <div class="stack-category">
         <div class="stack-category-header">
           <i class="pi pi-desktop"></i>
           <span>Frontend</span>
         </div>
         <div class="stack-items">
-          <div class="stack-chip">
-            <i class="devicon-angularjs-plain colored"></i>
-            <span>Angular</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-typescript-plain colored"></i>
-            <span>TypeScript</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-html5-plain colored"></i>
-            <span>HTML/CSS</span>
-          </div>
+          <div class="stack-chip"><i class="devicon-react-original colored"></i><span>React</span></div>
+          <div class="stack-chip"><i class="devicon-nextjs-plain"></i><span>Next.js</span></div>
+          <div class="stack-chip"><i class="devicon-angularjs-plain colored"></i><span>Angular</span></div>
+          <div class="stack-chip"><i class="devicon-tailwindcss-original colored"></i><span>Tailwind</span></div>
         </div>
       </div>
 
-      <!-- DevOps -->
-      <div class="stack-category">
-        <div class="stack-category-header">
-          <i class="pi pi-cloud"></i>
-          <span>DevOps</span>
-        </div>
-        <div class="stack-items">
-          <div class="stack-chip">
-            <i class="devicon-docker-plain colored"></i>
-            <span>Docker</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-git-plain colored"></i>
-            <span>Git</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-githubactions-plain"></i>
-            <span>CI/CD</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Databases -->
-      <div class="stack-category">
-        <div class="stack-category-header">
-          <i class="pi pi-database"></i>
-          <span>Databases</span>
-        </div>
-        <div class="stack-items">
-          <div class="stack-chip">
-            <i class="devicon-postgresql-plain colored"></i>
-            <span>PostgreSQL</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-mysql-plain colored"></i>
-            <span>MySQL</span>
-          </div>
-          <div class="stack-chip">
-            <i class="devicon-sqlite-plain"></i>
-            <span>SQLite</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="md-line md-blank"></div>
-
-    <!-- H2 Featured Projects -->
-    <div class="md-line">
-      <h2 class="md-h2">Featured Projects</h2>
-    </div>
-    <div class="md-line md-blank"></div>
-    <div class="md-line links-row">
-      @for (p of destacados(); track p.id) {
-        <a [routerLink]="['/projects', p.id]" class="md-link">
-          <i [class]="p.icono"></i> {{ p.name }}
-        </a>
-      }
     </div>
     <div class="md-line md-blank"></div>
 
@@ -181,8 +166,8 @@
       <a [href]="'mailto:' + (perfil()?.correo ?? '')" class="md-link">
         <i class="pi pi-envelope"></i> Email
       </a>
-      <a routerLink="/contact" class="md-link md-link-primary">
-        <i class="pi pi-send"></i> Send message →
+      <a href="/JuanBarrios-CV.pdf" target="_blank" rel="noopener" class="md-link md-link-primary">
+        <i class="pi pi-file-pdf"></i> Descargar CV
       </a>
     </div>
 
